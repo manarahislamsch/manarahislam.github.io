@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แป้นพิมพ์ภาษาอาหรับออฟไลน์ (لوحة المفاتيح العربية)</title>
+  <style>
+    :root {
+      --bg: #eef2f3;
+      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #fef3c7;
+      --accent-border: #f59e0b;
+      --key-bg: #f8fafc;
+      --key-border: #cbd5e1;
+      --key-hover: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      /* font-family: "Traditional Arabic", "Geeza Pro", "Al Nile", "Sarabun", sans-serif; */
+	  font-family: "Traditional Arabic","Sarabun", sans-serif;
+      color: var(--text);
+    }
+
+    .app {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+    }
+
+    .sub {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-family: "Tahoma", sans-serif;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--key-border);
+      background: var(--key-bg);
+      color: var(--text);
+      transition: transform 0.06s ease, background 0.12s ease;
+      user-select: none;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .btn-action {
+      font-family: "Tahoma", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 9px 14px;
+    }
+
+    .btn-copy {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-copy:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-clear {
+      background: #fef2f2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .btn-clear:hover {
+      background: #fee2e2;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: 14px;
+      font-family: "Traditional Arabic","Sarabun", sans-serif;
+	  /* font-family: "Traditional Arabic", "Geeza Pro", "Al Nile", "Sarabun", sans-serif; */
+      font-size: 2rem;
+      line-height: 1.7;
+      direction: rtl;
+      text-align: right;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      background: #ffffff;
+      color: var(--text);
+      resize: vertical;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
+    }
+
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0 14px;
+      font-family: "Sarabun", sans-serif;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .toast {
+      color: var(--primary-dark);
+      font-weight: 700;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .section-label {
+      font-family: "Traditional Arabic","Sarabun", sans-serif;
+      font-size: 1.0rem;
+	  /* font-size: 0.85rem; */
+      font-weight: 700;
+      color: var(--muted);
+      margin: 12px 0 6px;
+    }
+
+    .harakat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .key-harakat {
+      background: var(--accent);
+      border-color: var(--accent-border);
+      font-size: 1.55rem;
+      padding: 8px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.2;
+    }
+
+    .key-harakat:hover {
+      background: #fde68a;
+    }
+
+    .key-hint {
+      font-family: "Sarabun", sans-serif;
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .kb-row {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .row-13 {
+      grid-template-columns: repeat(13, minmax(0, 1fr));
+    }
+
+    .row-12 {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .row-11 {
+      grid-template-columns: repeat(11, minmax(0, 1fr));
+    }
+
+    .key-char {
+      font-size: 1.55rem;
+      padding: 9px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.15;
+    }
+
+    .key-char:hover {
+      background: var(--key-hover);
+    }
+
+    .latin-hint {
+      font-family: "Sarabun", sans-serif;
+      font-size: 0.68rem;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 3fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .key-wide {
+      font-family: "Sarabun", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 11px 8px;
+    }
+
+    .key-space {
+      background: #f1f5f9;
+    }
+
+    .key-space:hover {
+      background: #e2e8f0;
+    }
+
+    @media (max-width: 640px) {
+      body { padding: 8px; }
+      .app { padding: 12px; border-radius: 12px; }
+      textarea { font-size: 1.65rem; min-height: 100px; }
+      .key-char { font-size: 1.3rem; padding: 8px 1px; }
+      .row-13 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+      .row-12 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .row-11 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .bottom-row { grid-template-columns: 1fr 2fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div>
+        <h1 class="title">لوحة المفاتيح العربية — แป้นพิมพ์อาหรับออฟไลน์</h1>
+        <p class="sub">พิมพ์ จิ้มสระ แล้วกดคัดลอกไปวางในฟอร์มหรือเอกสารได้ทันที (ไม่ต้องใช้อินเทอร์เน็ต)</p>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="btn-action btn-copy" onclick="copyText()">📋 คัดลอกข้อความ</button>
+        <button type="button" class="btn-action btn-clear" onclick="clearText()">🗑️ ล้างทั้งหมด</button>
+      </div>
+    </div>
+
+    <textarea id="output" placeholder="اكتب هنا أو اضغط على الحروف والحركات..."></textarea>
+
+    <div class="status-bar">
+      <span id="charCount">จำนวนอักขระ: 0</span>
+      <span id="toast" class="toast">คัดลอกไปยังคลิปบอร์ดแล้วครับ</span>
+    </div>
+
+    <div class="section-label">สระและเครื่องหมาย (الحركات وعلامات التشكيل) — จิ้มต่อท้ายตัวอักษรได้เลย</div>
+	<!-- <div class="section-label">สระและเครื่องหมาย (الحركات وعلامات التشكيل) — จิ้มต่อท้ายตัวอักษรได้เลย</div> -->
+    <div class="harakat-grid" id="harakatGrid"></div>
+
+    <div class="section-label">แป้นตัวอักษรและตัวเลขภาษาอาหรับ</div>
+    <div id="keyboardArea"></div>
+
+    <div class="bottom-row">
+      <button type="button" class="key-wide" onclick="backspace()">⌫ ลบ</button>
+      <button type="button" class="key-wide key-space" onclick="insertText(' ')">เว้นวรรค (Space)</button>
+      <button type="button" class="key-wide" onclick="insertText('\n')">↵ ขึ้นบรรทัดใหม่</button>
+    </div>
+  </div>
+
+  <script>
+    const HARAKAT_KEYS = [
+      { char: '\u064E', label: 'ـَ', name: 'ฟัตฮะฮ์' },
+      { char: '\u064F', label: 'ـُ', name: 'ฎ็อมมะฮ์' },
+      { char: '\u0650', label: 'ـِ', name: 'กัซเราะฮ์' },
+      { char: '\u0651', label: 'ـّ', name: 'ชัดดะฮ์' },
+      { char: '\u0652', label: 'ـْ', name: 'สุกูน' },
+      { char: '\u064B', label: 'ـً', name: 'ฟัตฮะตัยน์' },
+      { char: '\u064C', label: 'ـٌ', name: 'ฎ็อมมะตัยน์' },
+      { char: '\u064D', label: 'ـٍ', name: 'กัซเราะตัยน์' },
+      { char: '\u0670', label: 'ـٰ', name: 'อะลิฟขંจร' }
+    ];
+
+    // ผังอักษรหลักเรียงตามมาตรฐาน Arabic QWERTY
+    const KEYBOARD_ROWS = [
+      {
+        cls: 'row-13',
+        keys: [
+          { char: 'ذ', hint: '`' }, { char: '١', hint: '1' }, { char: '٢', hint: '2' },
+          { char: '٣', hint: '3' }, { char: '٤', hint: '4' }, { char: '٥', hint: '5' },
+          { char: '٦', hint: '6' }, { char: '٧', hint: '7' }, { char: '٨', hint: '8' },
+          { char: '٩', hint: '9' }, { char: '٠', hint: '0' }, { char: '-', hint: '-' },
+          { char: '=', hint: '=' }
+        ]
+      },
+      {
+        cls: 'row-12',
+        keys: [
+          { char: 'ض', hint: 'Q' }, { char: 'ص', hint: 'W' }, { char: 'ث', hint: 'E' },
+          { char: 'ق', hint: 'R' }, { char: 'ف', hint: 'T' }, { char: 'غ', hint: 'Y' },
+          { char: 'ع', hint: 'U' }, { char: 'ه', hint: 'I' }, { char: 'خ', hint: 'O' },
+          { char: 'ح', hint: 'P' }, { char: 'ج', hint: '[' }, { char: 'د', hint: ']' }
+        ]
+      },
+      {
+        cls: 'row-11',
+        keys: [
+          { char: 'ش', hint: 'A' }, { char: 'س', hint: 'S' }, { char: 'ي', hint: 'D' },
+          { char: 'ب', hint: 'F' }, { char: 'ل', hint: 'G' }, { char: 'ا', hint: 'H' },
+          { char: 'ت', hint: 'J' }, { char: 'ن', hint: 'K' }, { char: 'م', hint: 'L' },
+          { char: 'ك', hint: ';' }, { char: 'ط', hint: "'" }
+        ]
+      },
+      {
+        cls: 'row-11',
+        keys: [
+          { char: 'ئ', hint: 'Z' }, { char: 'ء', hint: 'X' }, { char: 'ؤ', hint: 'C' },
+          { char: 'ر', hint: 'V' }, { char: 'لا', hint: 'B' }, { char: 'ى', hint: 'N' },
+          { char: 'ة', hint: 'M' }, { char: 'و', hint: ',' }, { char: 'ز', hint: '.' },
+          { char: 'ظ', hint: '؟' }, { char: 'أ', hint: 'إ/آ' }
+        ]
+      }
+    ];
+
+    const output = document.getElementById('output');
+    const charCount = document.getElementById('charCount');
+    const toast = document.getElementById('toast');
+
+    function renderKeyboard() {
+      const harakatGrid = document.getElementById('harakatGrid');
+      HARAKAT_KEYS.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'key-harakat';
+        btn.innerHTML = '<span>' + item.label + '</span><span class="key-hint">' + item.name + '</span>';
+        btn.onclick = () => insertText(item.char);
+        harakatGrid.appendChild(btn);
+      });
+
+      const kbArea = document.getElementById('keyboardArea');
+      KEYBOARD_ROWS.forEach(row => {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'kb-row ' + row.cls;
+
+        row.keys.forEach(k => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'key-char';
+          btn.innerHTML = '<span>' + k.char + '</span><span class="latin-hint">' + k.hint + '</span>';
+          btn.onclick = () => insertText(k.char);
+          rowDiv.appendChild(btn);
+        });
+
+        kbArea.appendChild(rowDiv);
+      });
+    }
+
+    function updateCount() {
+      charCount.textContent = 'จำนวนอักขระ: ' + output.value.length;
+    }
+
+    function insertText(str) {
+      const start = output.selectionStart ?? output.value.length;
+      const end = output.selectionEnd ?? output.value.length;
+      output.value = output.value.slice(0, start) + str + output.value.slice(end);
+      output.focus();
+      const newPos = start + str.length;
+      output.setSelectionRange(newPos, newPos);
+      updateCount();
+    }
+
+    function backspace() {
+      const start = output.selectionStart ?? output.value.length;
+      const end = output.selectionEnd ?? output.value.length;
+
+      if (start !== end) {
+        output.value = output.value.slice(0, start) + output.value.slice(end);
+        output.focus();
+        output.setSelectionRange(start, start);
+      } else if (start > 0) {
+        output.value = output.value.slice(0, start - 1) + output.value.slice(start);
+        output.focus();
+        output.setSelectionRange(start - 1, start - 1);
+      }
+      updateCount();
+    }
+
+    function clearText() {
+      output.value = '';
+      output.focus();
+      updateCount();
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+
+    function copyText() {
+      if (!output.value) {
+        showToast('ยังไม่มีข้อความให้คัดลอกครับ');
+        return;
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(output.value).then(() => {
+          showToast('คัดลอกไปยังคลิปบอร์ดแล้วครับ');
+        }).catch(() => fallbackCopy());
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function fallbackCopy() {
+      output.select();
+      output.setSelectionRange(0, output.value.length);
+      try {
+        document.execCommand('copy');
+        showToast('คัดลอกไปยังคลิปบอร์ดแล้วครับ');
+      } catch (e) {
+        showToast('กรุณาคัดลอกด้วยตนเอง (Ctrl+C)');
+      }
+    }
+
+    output.addEventListener('input', updateCount);
+    renderKeyboard();
+    updateCount();
+  </script>
+</body>
+</html>
